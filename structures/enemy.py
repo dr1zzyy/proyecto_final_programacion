@@ -32,7 +32,11 @@ def draw_enemies(screen, enemies, size, camera_y=0):
         pg.draw.rect(screen, colors.RED, (enemy["x"], enemy["y"] - camera_y, size, size))
 
 
-def update_enemies(enemies, enemy_size, screen, camera_y=0):
+def update_enemies(enemies, enemy_size, screen, camera_y=0, paused=False):
+    # Paused: only draw enemies at their last position
+    if paused:
+        draw_enemies(screen, enemies, enemy_size, camera_y)
+        return
 
     # Clean old hitbox
     for key in list(engine.hitboxes.keys()):

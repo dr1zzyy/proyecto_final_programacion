@@ -5,3 +5,13 @@ def read(route:str = ""):
         data = json.load(file)
 
     return data
+
+def read_default_map_config(route:str = "maps/_default.json"):
+    map = read(route)
+    config = map["config"]
+
+    lava = config["lava"]
+    lava_color = config["lava_color"]
+    speed = config["speed"]
+
+    return lava,lava_color,speed

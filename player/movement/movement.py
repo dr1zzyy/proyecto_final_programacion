@@ -5,7 +5,7 @@ import bimo as bm
 # Config
 import sys_config
 
-def movement(x, y, screen, type: str | None = None, dash: bool = False):
+def movement(x, y, screen, type: str | None = None, dash: bool = False, factor: float = 1.0):
     w = screen.get_width()
     psize = sys_config.player_size
 
@@ -15,9 +15,9 @@ def movement(x, y, screen, type: str | None = None, dash: bool = False):
             speed += sys_config.dash
 
         if type == "LEFT":
-            x -= speed
+            x -= speed * factor
         elif type == "RIGHT":
-            x += speed
+            x += speed * factor
 
         x = max(0, min(x, w - psize))  # clamp al mapa
 

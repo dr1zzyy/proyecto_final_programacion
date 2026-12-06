@@ -5,14 +5,18 @@ MSH = 700
 default = True
 
 # Game
-FPS = 60
+FPS = 120
+BASE_FPS = 60  # Movement, distances, px, etc. Works with this
 
 # World
 gravity_force = 2
 ground_height = 10
-WORLD_HEIGHT = 5000 
+lava_jump = 15
+lava_delay = 2
+WORLD_HEIGHT = 5000
 
-# camera_y 
+
+# camera_y
 camera_speed = 0.2
 
 # Player
@@ -26,4 +30,4 @@ enemy_size = 130
 
 def start_position(screen):
     w, h = screen.get_width(), screen.get_height()
-    return (w/2,h/2)
+    return (w/2,(h-player_size))

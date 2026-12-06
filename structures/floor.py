@@ -8,26 +8,29 @@ import random
 from tools.json import read
 
 color = colors.DARK_BLUE
-def generate_floors(screen):
+def generate_floors(screen, map):
     w = 450
     h = 20
     sw, sh = screen.get_width(), screen.get_height()
     floor_amount = 15
     floors = []
 
-    void_map = read("maps/void.json")
+    current_map = read(f"maps/{map}.json")
 
-    for element in void_map["floor"]:
-        x,y = element
 
-        floors.append({
-            "x": x,
-            "y": y,
-            "w": w,
-            "h": h,
-            "on_ground": False,
-        })
+    try:
+        for element in current_map["floor"]:
+            x,y = element
 
+            floors.append({
+                "x": x,
+                "y": y,
+                "w": w,
+                "h": h,
+                "on_ground": False,
+            })
+    except KeyError:
+        pass
 
     return floors, w, h
 
@@ -37,7 +40,12 @@ def draw_floors(screen, floors, camera_y=0):
         pg.draw.rect(screen, color, (floor["x"], floor["y"] - camera_y, floor["w"], floor["h"]))
 
 
-def update_floors(floors, w, h, screen, camera_y=0):
+def update_floors(floors, w, h, screen, camera_y=0, paused=False):
+    # Paused: only draw floors at their last position
+    if paused:
+        draw_floors(screen, floors, camera_y)
+        return
+
     # Clean old hitbox
     for key in list(engine.hitboxes.keys()):
         if key.startswith("floor"):

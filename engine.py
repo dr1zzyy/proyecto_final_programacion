@@ -14,6 +14,7 @@ def add_hitbox(name, x, y, w, h):
     hitboxes[name] = pg.Rect(x, y, w, h)
 
 
+
 def detect_collisions(name):
     if name not in hitboxes:
         return []

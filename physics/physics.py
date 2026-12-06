@@ -1,7 +1,7 @@
 import sys_config
 
-def add_physics(x, y, gravity):
+def add_physics(x, y, gravity, factor=1.0):
 
-    gravity += sys_config.gravity_force
-    y += gravity
+    gravity += sys_config.gravity_force * factor
+    y += gravity * factor
     return x, y, gravity

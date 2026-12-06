@@ -23,6 +23,14 @@ def exit(game):
     game = False
     return game
 
+# Pause the game
+def pause(paused):
+    if paused == True:
+        paused = False
+    elif paused == False:
+        paused = True
+    return paused
+
 # Turn on/off fullscreen
 def turn_fullscreen(game, screen):
     global fullscreen

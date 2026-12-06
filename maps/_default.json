@@ -1,0 +1,7 @@
+{
+  "config": {
+    "lava": true,
+    "lava_color": [255, 52, 0],
+    "speed": 25
+  }
+}

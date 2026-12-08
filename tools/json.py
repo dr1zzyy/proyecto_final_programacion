@@ -6,7 +6,7 @@ def read(route:str = ""):
 
     return data
 
-def read_default_map_config(route:str = "maps/_default.json"):
+def read_default_map_config(route:str = "default_map.json"):
     map = read(route)
     config = map["config"]
 
@@ -15,3 +15,6 @@ def read_default_map_config(route:str = "maps/_default.json"):
     speed = config["speed"]
 
     return lava,lava_color,speed
+
+if __name__ == "__main__":
+    pass

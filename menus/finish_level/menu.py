@@ -39,3 +39,6 @@ def finish_menu(screen, state=0):
         screen.blit(surf, surf.get_rect(center=rect.center))
 
     return n
+
+if __name__ == "__main__":
+    pass

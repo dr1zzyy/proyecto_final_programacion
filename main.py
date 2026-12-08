@@ -2,6 +2,9 @@ import sys as sys
 import pygame as pg
 import time
 
+# Terminal menu
+import terminal_menu
+
 # Config
 from structures.end_door import generate_door, update_door
 import sys_config
@@ -26,10 +29,13 @@ from player.player import player
 # Structures
 from structures.ground import ground
 
+from structures.back import background
+
 from structures.enemy import generate_enemies, update_enemies
 
 from structures.floor import generate_floors, update_floors
 from structures.end_door import generate_door
+from structures.custom import generate_customs, update_customs
 
 import structures.lava as lava_module
 from structures.lava import lava
@@ -57,6 +63,8 @@ psize = sys_config.player_size
 x, y = sys_config.start_position(screen)
 gravity = 0
 on_ground = False
+
+player_img = pg.image.load("resources/player/static.png").convert_alpha()
 
 # Camera
 camera_y = 0
@@ -87,13 +95,16 @@ finish_menu_state = 0
 #enemies, enemy_size = generate_enemies(screen)
 
 # Map
-map = "void"
+map = "alcantarilla"
 
 # floors
 floors, floor_w, floor_h = generate_floors(screen, map)
 
 # end_door
 door_x, door_y, door_w, door_h = generate_door(screen, map)
+
+# custom
+customs = generate_customs(screen, map)
 
 
 # TIMER
@@ -111,13 +122,14 @@ while game:
     # Event management
     was_restart = restart
     was_map_menu = show_map_menu
-    game,run,show_main_menu,paused,restart,screen, x, y, gravity, on_ground, pause_menu_state, restart_menu_state, main_menu_state, map_menu_state, show_map_menu, finish_menu_state, finish_level = read_events(game, run,show_main_menu, paused, restart, screen, x, y, gravity, on_ground, pause_menu_state, restart_menu_state, main_menu_state, map_menu_state, show_map_menu, finish_menu_state, finish_level, factor)
+    game,run,show_main_menu,paused,restart,screen, x, y, gravity, on_ground, pause_menu_state, restart_menu_state, main_menu_state, map_menu_state, show_map_menu, finish_menu_state, finish_level, player_moving, player_direction, player_dashing = read_events(game, run,show_main_menu, paused, restart, screen, x, y, gravity, on_ground, pause_menu_state, restart_menu_state, main_menu_state, map_menu_state, show_map_menu, finish_menu_state, finish_level, factor)
 
     # Map selection: load the chosen map and reset the run
     if was_map_menu and not show_map_menu and run:
         map = MAPS[map_menu_state]
         floors, floor_w, floor_h = generate_floors(screen, map)
         door_x, door_y, door_w, door_h = generate_door(screen, map)
+        customs = generate_customs(screen, map)
         x, y = sys_config.start_position(screen)
         gravity = 0
         on_ground = False
@@ -174,8 +186,8 @@ while game:
 
             if run:
                 pg.mouse.set_visible(False)
-                # Add color to screen
-                screen.fill(colors.BLACK)
+                # BACKGROUND
+                background(screen, map, camera_y)
 
                 screen_w, screen_h = screen.get_size()
 
@@ -199,13 +211,17 @@ while game:
                 # Draw floor
                 update_floors(floors, floor_w, floor_h, screen, camera_y)
 
+                # Draw custom structures
+                update_customs(customs, screen, camera_y)
+
                 # Draw end_door
                 update_door(door_x, door_y, door_w, door_h, screen, camera_y)
 
                 # Player
                 x, y, run, restart, finish, gravity, on_ground, player_rect = player(
-                    x, y, gravity, on_ground, psize, screen, [], camera_y, factor,
-                    run=run, restart=restart, finish=finish_level
+                    x, y, gravity, on_ground, psize, screen, [], player_img, camera_y, factor,
+                    run=run, restart=restart, finish=finish_level,
+                    moving=player_moving, direction=player_direction, dashing=player_dashing
                 )
 
                 if finish:
@@ -225,14 +241,17 @@ while game:
         else:
 
             pg.mouse.set_visible(True)
+
             # Redraw the last frame (frozen) behind the pause menu
-            screen.fill(colors.BLACK)
+            background(screen, map, camera_y) # BACKGROUND
             ground(screen, camera_y)
             update_floors(floors, floor_w, floor_h, screen, camera_y, paused=True)
+            update_customs(customs, screen, camera_y, paused=True)
 
             x, y, run, restart, finish, gravity, on_ground, player_rect = player(
-                x, y, gravity, on_ground, psize, screen, [], camera_y, factor,
-                paused=True, run=run, restart=restart, finish=finish_level
+                x, y, gravity, on_ground, psize, screen, [], player_img, camera_y, factor,
+                paused=True, run=run, restart=restart, finish=finish_level,
+                moving=False, direction=None, dashing=False
             )
 
             lava(screen, map, camera_y, factor, paused=True)
@@ -248,3 +267,6 @@ while game:
 
 pg.quit()
 sys.exit()
+
+if __name__ == "__main__":
+    pass

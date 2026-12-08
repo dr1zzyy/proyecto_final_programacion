@@ -12,8 +12,9 @@ import resources.colors as colors
 from player.player import player
 
 fullscreen = sys_config.default
-W = sys_config.MSW
-H = sys_config.MSH
+MSW, MSH = sys_config.screen
+W = MSW
+H = MSH
 
 #PLAYER
 psize = sys_config.player_size
@@ -56,3 +57,6 @@ def turn_fullscreen(game, screen):
 #         w,h = sys_config.start_position(screen)
 #         player(w, h, psize, psize, colors.GREEN, screen)
 #     return screen
+
+if __name__ == "__main__":
+    pass

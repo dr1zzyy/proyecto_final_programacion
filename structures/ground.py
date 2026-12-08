@@ -10,3 +10,6 @@ def ground(screen, camera_y=0):
     x = 0
     y = h - height
     pg.draw.rect(screen, colors.BLACK, (x, y - camera_y, width, height))
+
+if __name__ == "__main__":
+    pass

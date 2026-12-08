@@ -1,6 +1,6 @@
 import pygame as pg
 
-
+# No se usa
 def update_position(obj, x, y):
     obj.x = x
     obj.y = y
@@ -24,3 +24,6 @@ def detect_collisions(name):
         for other, other_rect in hitboxes.items()
         if other != name and rect.colliderect(other_rect)
     ]
+
+if __name__ == "__main__":
+    pass

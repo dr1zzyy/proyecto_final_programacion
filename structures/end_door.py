@@ -39,3 +39,6 @@ def update_door(x,y,w, h, screen, camera_y=0, paused=False):
 
     # Save hitboxes
     engine.add_hitbox("end_door", x,y,w,h)
+
+if __name__ == "__main__":
+    pass

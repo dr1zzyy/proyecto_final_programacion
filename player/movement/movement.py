@@ -22,3 +22,6 @@ def movement(x, y, screen, type: str | None = None, dash: bool = False, factor: 
         x = max(0, min(x, w - psize))  # clamp al mapa
 
     return x, y
+
+if __name__ == "__main__":
+    pass

@@ -1,0 +1,119 @@
+{
+  "config": {
+    "background": "resources/maps/void/nubes.png",
+    "lava": true,
+    "lava_color": [1, 26, 3],
+    "speed": 30
+  },
+  "custom_items": {
+    "brick": {
+      "image": "resources/items/brick.jpeg",
+      "size": [200, 60]
+    },
+    "drip": {
+      "image": "resources/items/pintura.png",
+      "size": [300, 150]
+    }
+  },
+  "custom": [
+    { "item": "brick", "position": [400, 305] },
+    { "item": "brick", "position": [1100, 305] },
+
+    { "item": "drip", "position": [400, -195] },
+    { "item": "drip", "position": [1100, -195] },
+
+    { "item": "drip", "position": [100, -880] },
+    { "item": "drip", "position": [650, -880] },
+    { "item": "drip", "position": [1350, -880] },
+
+    { "item": "brick", "position": [400, -1065] },
+    { "item": "brick", "position": [1100, -1065] },
+
+    { "item": "drip", "position": [100, -1750] },
+    { "item": "drip", "position": [650, -1750] },
+    { "item": "drip", "position": [1350, -1750] },
+
+    { "item": "brick", "position": [400, -1935] },
+    { "item": "brick", "position": [1100, -1935] },
+
+    { "item": "drip", "position": [850, -2435] },
+
+    { "item": "brick", "position": [750, -2805] },
+
+    { "item": "drip", "position": [400, -3675] },
+    { "item": "drip", "position": [1100, -3675] },
+
+    { "item": "brick", "position": [200, -3860] },
+    { "item": "brick", "position": [750, -3860] },
+    { "item": "brick", "position": [1400, -3860] },
+
+    { "item": "drip", "position": [100, -4360] },
+    { "item": "drip", "position": [650, -4360] },
+    { "item": "drip", "position": [1350, -4360] },
+
+    { "item": "brick", "position": [400, -4545] },
+    { "item": "brick", "position": [1100, -4545] },
+
+    { "item": "brick", "position": [400, -4955] },
+    { "item": "brick", "position": [1100, -4955] },
+
+    { "item": "drip", "position": [850, -5270] },
+
+    { "item": "brick", "position": [600, -5680] }
+  ],
+  "floor": [
+    [0, 900],
+    [700, 900],
+    [1400, 900],
+
+    [350, 715],
+    [1050, 715],
+
+    [0, 530],
+    [700, 530],
+    [1400, 530],
+
+    [0, 120],
+    [700, 120],
+    [1400, 120],
+
+    [0, -380],
+    [700, -380],
+    [1400, -380],
+
+    [350, -565],
+    [1050, -565],
+
+    [0, -1250],
+    [700, -1250],
+    [1400, -1250],
+
+    [350, -1435],
+    [1050, -1435],
+
+    [700, -2120],
+
+    [300, -2620],
+
+    [1200, -2990],
+
+    [350, -3175],
+    [1050, -3175],
+
+    [0, -3360],
+    [700, -3360],
+    [1400, -3360],
+
+    [350, -4045],
+    [1050, -4045],
+
+    [0, -4730],
+    [700, -4730],
+    [1400, -4730],
+
+    [300, -5455],
+
+    [700, -5865]
+  ],
+  "end_door": [825, -6315]
+}

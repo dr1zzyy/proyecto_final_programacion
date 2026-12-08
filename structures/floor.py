@@ -57,3 +57,6 @@ def update_floors(floors, w, h, screen, camera_y=0, paused=False):
     # Save hitboxes
     for i, floor in enumerate(floors):
         engine.add_hitbox(f"floor_{i}", floor["x"], floor["y"], floor["w"], floor["h"])
+
+if __name__ == "__main__":
+    pass

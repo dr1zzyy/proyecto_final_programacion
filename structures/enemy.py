@@ -63,3 +63,6 @@ def update_enemies(enemies, enemy_size, screen, camera_y=0, paused=False):
     # Save hitboxes
     for i, enemy in enumerate(enemies):
         engine.add_hitbox(f"enemy_{i}", enemy["x"], enemy["y"], enemy_size, enemy_size)
+
+if __name__ == "__main__":
+    pass

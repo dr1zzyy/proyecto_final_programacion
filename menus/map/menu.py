@@ -51,3 +51,6 @@ def map_menu(screen, background=None, selected=0, state=0):
     screen.blit(surf, surf.get_rect(center=back_rect.center))
 
     return n
+
+if __name__ == "__main__":
+    pass

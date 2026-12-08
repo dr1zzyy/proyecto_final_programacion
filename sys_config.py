@@ -1,7 +1,6 @@
 import pygame as pg
 # Screen
-MSW = 1000
-MSH = 700
+screen = (1000, 700)
 default = True
 
 # Game
@@ -21,6 +20,7 @@ camera_speed = 0.2
 
 # Player
 player_size = 130
+player_hitbox_w = 80
 speed = 15
 jump_power = 45
 dash = 15
@@ -31,3 +31,6 @@ enemy_size = 130
 def start_position(screen):
     w, h = screen.get_width(), screen.get_height()
     return (w/2,(h-player_size))
+
+if __name__ == "__main__":
+    pass

@@ -97,3 +97,6 @@ def pause_menu(screen, background=None, selected=0, state=0):
 
 
     return n
+
+if __name__ == "__main__":
+    pass

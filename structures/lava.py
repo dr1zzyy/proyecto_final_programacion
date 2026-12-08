@@ -57,3 +57,6 @@ def lava(screen, map, camera_y=0, factor:float = 1.0, paused=False):
         return False
     else:
         return True
+
+if __name__ == "__main__":
+    pass

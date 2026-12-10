@@ -17,7 +17,7 @@ from handler.events.actions import turn_fullscreen
 import resources.colors as colors
 
 # Menus
-from menus.main.menu import main_menu
+from menus.main_menu.menu import main_menu
 from menus.map.menu import map_menu, MAPS
 from menus.pause.menu import pause_menu
 from menus.restart.menu import pause_menu as restart_menu

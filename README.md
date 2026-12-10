@@ -1,6 +1,8 @@
 # Proyecto Final de Programación
 
 Juego de plataformas en 2D hecho con Python y Pygame.
+Ejecutable en /dist
+Ejecutable hecho con la lib pyinstaller
 
 ## Módulos del programa
 
